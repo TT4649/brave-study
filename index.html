@@ -16,7 +16,7 @@ body.scanFocus nav{display:none!important}body.scanFocus main{width:100%;max-wid
 .calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:14px 0}.calGrid button{min-width:0;padding:7px 0;border:1px solid #d7ded8;border-radius:7px;background:#eef0ee;color:#24352a;font-size:14px;min-height:48px}.calGrid button small{display:block;font-size:10px}.calGrid button.done{background:#bce7c5}.calGrid button.goal{background:#f8d97b}.calGrid button.selected{outline:2px solid #287447;outline-offset:-2px}.calGrid span{text-align:center;font-size:12px}.calGrid button:focus-visible{outline:2px solid #287447}</style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#14251e"><style>#memoText{width:100%;min-height:50vh;font-size:17px}nav button{width:100%;min-height:58px}#alternateTextCard{margin-top:12px}</style><style>.handle{width:30px;height:30px;z-index:3}#cropViewport{max-height:65dvh}#cropStage{touch-action:none}</style><style>[hidden]{display:none!important}</style><style>nav button[style*="--rpg-top"]{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(var(--rpg-top),var(--rpg-bottom));color:#fff4db;border:3px solid #d5b365;border-radius:14px;min-height:100px;padding:12px 4px 9px;gap:5px;box-shadow:0 3px 5px #0003;font-weight:700;justify-content:center}nav button[style*="--rpg-top"]::before{content:"";position:absolute;inset:4px;border:1px solid #e8c77d;border-radius:8px;pointer-events:none}nav button[style*="--rpg-top"] .navIcon{font-size:34px;line-height:1.2}nav button[style*="--rpg-top"].active{outline:2px solid #f4d68c;outline-offset:-3px}nav button[data-tab="study"]{animation:glow35 3s ease-in-out infinite}nav button[data-tab="study"]::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff6 49%,transparent 63%);transform:translateX(-120%);animation:sweep35 4s infinite;pointer-events:none}.battle35{width:66px;height:53px;overflow:visible}.left35{transform:rotate(-42deg)}.right35{transform:rotate(42deg)}nav button[data-tab="study"].hit35{animation:hit35 .45s ease-out}.hit35 .left35{animation:left35 .45s ease-out}.hit35 .right35{animation:right35 .45s ease-out}@keyframes glow35{50%{box-shadow:0 0 12px #e8bd65aa;border-color:#ffe7a1}}@keyframes sweep35{0%,65%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}@keyframes hit35{30%{transform:scale(.92)}65%{transform:scale(1.04);filter:brightness(1.3)}}@keyframes left35{25%{transform:rotate(-65deg)}65%{transform:rotate(-35deg)}}@keyframes right35{25%{transform:rotate(65deg)}65%{transform:rotate(35deg)}}@media(prefers-reduced-motion:reduce){nav button[data-tab="study"],nav button[data-tab="study"]::after,.hit35 .sword35{animation:none!important}}</style></head>
 <body>
-<header><div class="head"><button class="menuToggle" id="menuToggle" aria-label="メニューを開閉" aria-expanded="true">☰</button><div style="flex:1;min-width:0"><div class="brand">⚔️ 勇者の問題集</div><div class="sub">写真で登録して、解いて、成長する。 v43.4</div></div><div class="levelpill" id="headLevel">村人 Lv.1</div></div></header>
+<header><div class="head"><button class="menuToggle" id="menuToggle" aria-label="メニューを開閉" aria-expanded="true">☰</button><div style="flex:1;min-width:0"><div class="brand">⚔️ 勇者の問題集</div><div class="sub">写真で登録して、解いて、成長する。 v44</div></div><div class="levelpill" id="headLevel">村人 Lv.1</div></div></header>
 <div class="appLayout"><nav><button class="active" data-tab="home" style="--rpg-top:#36885b;--rpg-bottom:#103e29" ><span class="navIcon" aria-hidden="true">🏰</span><span>冒険の記録</span></button><button data-tab="register" style="--rpg-top:#347eae;--rpg-bottom:#102e50" ><span class="navIcon" aria-hidden="true">📷</span><span>問題を登録</span></button><button data-tab="study" style="--rpg-top:#ed5146;--rpg-bottom:#850d19" ><svg class="battle35" viewBox="0 0 120 90" aria-hidden="true"><path d="M28 18 L60 11 L92 18 V46 Q90 68 60 82 Q30 68 28 46Z" fill="#79252c" stroke="#e6bd69" stroke-width="3"/><g transform="translate(60 45)"><g class="sword35 left35"><path d="M0 -35 L8 -23 L6 15 H-6 L-8 -23Z" fill="#f5f8fa" stroke="#89959e"/><path d="M0 -29V13" stroke="#a5b5c1"/><rect x="-15" y="13" width="30" height="6" rx="3" fill="#f5cb69"/><rect x="-3" y="19" width="6" height="14" fill="#64392a"/><circle cy="35" r="5" fill="#eac56e"/></g><g class="sword35 right35"><path d="M0 -35 L8 -23 L6 15 H-6 L-8 -23Z" fill="#f5f8fa" stroke="#89959e"/><path d="M0 -29V13" stroke="#a5b5c1"/><rect x="-15" y="13" width="30" height="6" rx="3" fill="#f5cb69"/><rect x="-3" y="19" width="6" height="14" fill="#64392a"/><circle cy="35" r="5" fill="#eac56e"/></g></g></svg><span>挑戦</span></button><button data-tab="calendar" style="--rpg-top:#b58035;--rpg-bottom:#624014" ><span class="navIcon">📅</span><span>学習カレンダー</span></button><button data-tab="wrong" style="--rpg-top:#8254b5;--rpg-bottom:#35204f" ><span class="navIcon" aria-hidden="true">📖</span><span>苦手リスト</span></button><button data-tab="favorites" style="--rpg-top:#526171;--rpg-bottom:#202832" ><span class="navIcon" aria-hidden="true">⭐</span><span>お気に入り</span></button><button data-tab="settings" style="--rpg-top:#657183;--rpg-bottom:#282d3c"><span class="navIcon">⚙️</span><span>管理・バックアップ</span></button><button data-tab="memo" style="--rpg-top:#80522e;--rpg-bottom:#382314"><span class="navIcon">📜</span><span>メモ帳</span></button><button data-tab="analysis26" style="--rpg-top:#267e89;--rpg-bottom:#123c50"><span class="navIcon">📊</span><span>学習分析</span></button></nav>
 <main>
 <section id="home" class="tab active">
@@ -209,7 +209,7 @@ function showQuestion(){
  let x=session[sessionIndex],d=difficulty(x);
  studyImageUrls.forEach(u=>URL.revokeObjectURL(u));studyImageUrls=[];
  $('questionCounter').textContent=`${sessionIndex+1} / ${session.length}`;$('questionSubject').textContent=(x.subject||x.setName)+(x.topic?' ＞ '+x.topic:'');$('questionHeading').textContent=x.number||'第1問';$('sourceNote42').textContent=window.sourceLabel42?.(x.source42)??'';$('sessionMode').textContent=session.length===10?'10問チャレンジ':`復習 ${session.length}問`;$('monster').textContent=d.emoji;$('monsterName').textContent=d.name;$('monsterDesc').textContent=d.desc;$('xpPotential').textContent=`正解基本+${d.xp} ／ 速さボーナス・長考ペナルティあり`;
- let qOk=showTextOrImage('questionImage',x.question,x.questionText,'問題写真');let aOk=showTextOrImage('answerImage',x.answer,x.answerText,'答え写真');renderExtras434('questionImage',x.questionExtras,'問題写真');renderExtras434('answerImage',x.answerExtras,'答え写真');
+ let qOk=showTextOrImage('questionImage',x.question,x.questionText,'問題写真');let aOk=showTextOrImage('answerImage',x.answer,x.answerText,'答え写真');renderExtras434('questionImage',x.questionExtras,'問題写真');renderExtras434('answerImage',x.answerExtras,'答え写真');window.resetReaders44?.();
  if(!qOk||!aOk){$('historyNote').textContent='画像データを読み込めませんでした。登録画像またはバックアップからの復元を確認してください。';}
  $('answerPanel').classList.add('hidden');$('revealAnswer').classList.remove('hidden');$('favoriteToggle').textContent=x.favorite?'★ お気に入り登録済み（解除する）':'☆ お気に入りに追加';$('favoriteToggle').classList.toggle('primary',!!x.favorite);$('favoriteToggle').setAttribute('aria-pressed',String(!!x.favorite));$('qAttempts').textContent=x.attempts||0;$('qRate').textContent=rate(x)===null?'—':rate(x)+'%';$('qWrong').textContent=(x.wrong||0)+'回';$('historyNote').textContent=(x.everWrong?'⚠️ この問題は過去に間違えたことがあります。':'これまでの不正解履歴はありません。')+((!qOk||!aOk)?' 画像データが見つかりません。':'');renderProgress($('sessionProgress'),sessionResults,session.length);startQuestionTimer(); choices26(x); checkpoint26()
 }
@@ -242,7 +242,7 @@ $('calPrev').onclick=()=>calMove(-1);$('calNext').onclick=()=>calMove(1);$('calT
 function due26(x){return !!x.due&&x.due<=Date.now()}
 function score26(x){return (due26(x)?100:0)+(x.wrong||0)*3+(!x.attempts?10:0)+(x.priority||1)}
 $('revealAnswer').insertAdjacentHTML('beforebegin','<div id="choices26"></div><label id="confLabel32" hidden>自信度</label><select hidden id="confidence26"><option value="high">自信あり</option><option value="low">迷った</option></select><label id="reasonLabel32" hidden>間違えた理由（任意）</label><select hidden id="reason26"><option value="">記録しない</option><option>知識不足</option><option>記憶が曖昧</option><option>読み間違い</option><option>理解不足</option><option>ケアレスミス</option></select>');
-function choices26(x){$('markWrong').textContent='× 間違えた';for(let id of ['confLabel32','confidence26','reasonLabel32','reason26'])$(id).hidden=true;for(let id of ['markCorrect','markUnsure','markWrong']){$(id).classList.remove('hidden');$(id).disabled=false}$('confidence26').value='high';$('reason26').value='';let r=$('choices26');r.replaceChildren();if(x.format!=='five')return;$('revealAnswer').classList.add('hidden');for(let i=1;i<=5;i++){let b=document.createElement('button');b.className='btn';b.textContent=i;b.onclick=()=>{r.querySelectorAll('button').forEach(b=>b.disabled=true);$('revealAnswer').click();$('elapsedTimeNote').textContent+=' ／ 正解：'+x.key;let correct=i===Number(x.key);$('markCorrect').classList.toggle('hidden',!correct);$('markUnsure').classList.toggle('hidden',!correct);$('markWrong').classList.toggle('hidden',correct)};r.append(b)}}
+function choices26(x){$('markWrong').textContent='× 間違えた';for(let id of ['confLabel32','confidence26','reasonLabel32','reason26'])$(id).hidden=true;for(let id of ['markCorrect','markUnsure','markWrong']){$(id).classList.remove('hidden');$(id).disabled=false}$('confidence26').value='high';$('reason26').value='';let r=$('choices26');r.replaceChildren();if(x.format!=='five'||!Number.isInteger(Number(x.key))||Number(x.key)<1||Number(x.key)>5)return;$('revealAnswer').classList.add('hidden');for(let i=1;i<=5;i++){let b=document.createElement('button');b.className='btn';b.textContent=i;b.onclick=()=>{r.querySelectorAll('button').forEach(b=>b.disabled=true);$('revealAnswer').click();$('elapsedTimeNote').textContent+=' ／ 正解：'+x.key;let correct=i===Number(x.key);$('markCorrect').classList.toggle('hidden',!correct);$('markUnsure').classList.toggle('hidden',!correct);$('markWrong').classList.toggle('hidden',correct)};r.append(b)}}
 function checkpoint26(){localStorage.setItem('heroResume26',JSON.stringify({ids:session.map(x=>x.id),index:sessionIndex,results:sessionResults,times:sessionTimes,xp:earnedThisSession}))}
 function setupMemo40(){let root=$('memo').firstElementChild;root.classList.add('guild40');root.querySelector('h2').textContent='📜 冒険者のメモ帳';let edit=document.createElement('div'),list=document.createElement('div');edit.id='memoEdit40';list.id='memoBoard40';let title=root.querySelector('h2');let nodes=[...root.children].filter(n=>n!==title);root.append(list,edit);for(let n of nodes){( ['memoSearch','memoList','memoNew'].includes(n.id)?list:edit).append(n)}let back=document.createElement('button');back.className='btn';back.textContent='掲示板へ戻る';edit.prepend(back);let show=v=>{edit.hidden=!v;list.hidden=v;if(v)edit.scrollIntoView({block:'start'})};back.onclick=()=>show(false);let newFn=$('memoNew').onclick;$('memoNew').textContent='＋ 新しいメモを作成';$('memoNew').onclick=()=>{newFn();sync();show(true)};let field=$('memoSubject');field.type='hidden';let a=document.createElement('select'),b=document.createElement('select'),fa=document.createElement('select'),fb=document.createElement('select');field.after(a,b);$('memoSearch').after(fa,fb);fa.id='memoFilter40';fb.id='memoTopicFilter40';function opts(el,values,first){el.replaceChildren(new Option(first,''),...values.map(v=>new Option(v,v)))}function sync(){let parts=field.value.split(' ＞ ');opts(a,[...new Set([...allSubjects(),parts[0]].filter(Boolean))],'大科目');a.value=parts[0]||'';opts(b,[...new Set([...topicsFor(a.value),parts[1]].filter(Boolean))],'小科目');b.value=parts[1]||''}a.onchange=()=>{opts(b,topicsFor(a.value),'小科目');field.value=a.value};b.onchange=()=>field.value=[a.value,b.value].filter(Boolean).join(' ＞ ');opts(fa,allSubjects(),'すべての大科目');opts(fb,[],'すべての小科目');fa.onchange=()=>{opts(fb,fa.value?topicsFor(fa.value):[],'すべての小科目');paintMemos43()};fb.onchange=paintMemos43;list.addEventListener('click',e=>{if(e.target.closest('.parchment40')){sync();show(true)}});let save=$('memoSave').onclick;$('memoSave').onclick=async()=>{try{await save();show(false)}catch(e){alert('メモ保存失敗：'+e.message)}};show(false);sync()}
 let memoId=null,memos26=[];async function memoRender(){memos26=await getMeta('memos26')||[];paintMemos43()}
@@ -503,6 +503,7 @@ body > .appLayout > nav button[data-tab] svg {
   overflow: auto;
   overscroll-behavior: contain;
 }
+.video434, .video434 video, .video434 button { touch-action: manipulation; }
 .video434 > * { max-width: 850px; margin-inline: auto; }
 .video434 video { display: block; width: 100%; height: min(44dvh, 500px); object-fit: contain; background: #0d1810; border-radius: 12px; }
 .video434 > p { min-height: 1em; }
@@ -528,6 +529,68 @@ body > .appLayout > nav button[data-tab] svg {
 .summary434 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 1px solid #9a8556; border-radius: 10px; padding: 10px; width: 100%; }
 .summary434 dt { text-align: left; }
 .summary434 dd { text-align: right; margin: 0; }
+/* Study keeps controls in the viewport while media areas scroll independently. */
+body:has(#study.active #questionCard:not(.hidden)) > .appLayout > nav { display: none !important; }
+#study.active:has(#questionCard:not(.hidden)) { overflow: hidden; }
+#study.active #questionCard:not(.hidden) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 8px;
+  gap: 4px;
+}
+#questionCard > :not(.studyReader44):not(#answerPanel) { flex: none; }
+#questionCard #sessionProgress { margin: 2px 0 4px !important; }
+#questionCard #questionHeading { margin: 0 !important; }
+#questionCard .studyReader44 {
+  flex: 1 1 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+#questionCard #answerPanel:not(.hidden) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: 0 !important;
+  gap: 4px;
+}
+#questionCard #answerPanel h3 { margin: 0; }
+#questionCard .studyReader44 > .questionimg { display: block; }
+#questionCard #answerPanel > .grading434 { flex: none; position: static; padding: 2px 0; gap: 4px; }
+#questionCard .grading434 button { padding: 6px 3px; min-height: 44px; font-size: clamp(12px, 3.9vw, 16px); }
+#questionCard .pause40, #questionCard #revealAnswer { margin: 0 !important; padding: 6px 8px; min-height: 36px; }
+#questionCard .studyDetails44 { margin: 5px 0; }
+#questionCard #choices26:empty { display: none; }
+#questionCard #sourceNote42:empty { display: none; }
+.video434 button { white-space: nowrap; }
+.video434 .shutters434 .question434, .video434 .shutters434 .answer434 {
+  min-height: 92px;
+  font-size: clamp(12px, 4vw, 19px);
+  font-weight: 750;
+  padding-inline: 4px;
+}
+.video434 .shutters434 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.video434 .undoShutters44 .btn, .video434 > .btn:not(.primary) {
+  min-height: 42px;
+  background: #293a32;
+  color: #f8f1de;
+  border: 1px solid #779183;
+}
+.video434 .undoShutters44 .btn:disabled { background: #23312a; color: #a6b3aa; opacity: 1; }
+.video434 > .finishCamera44 {
+  background: #e4bd64;
+  color: #291d0e;
+  border: 2px solid #f4db9e;
+}
+.video434 > .finishCamera44:disabled { background: #5c4b2c; color: #e1d8bf; }
+.reviewSettings44 { margin-block: 8px; border: 1px solid #617360; border-radius: 10px; padding: 8px; }
+.reviewSettings44 summary { color: #efd391; cursor: pointer; }
+.reviewSettings44 summary span { color: #f3ebdc; }
+.image434 > .btn.primary { display: block; width: 100%; }
 body > header { padding-block: 8px; }
 body > header > button { padding: 5px 10px; font-size: 12px; }
 #studySetup h2 { color: #f5d68e; }
@@ -806,7 +869,33 @@ body > header > button { padding: 5px 10px; font-size: 12px; }
   home.querySelector('.card').append(rank);
   const quest = $('todayCount').closest('.card');
   quest.querySelector('h2').textContent = 'デイリークエスト';
-  $('markCorrect').parentElement.classList.add('grading434');
+  const questionCard = $('questionCard');
+  const answerPanel = $('answerPanel');
+  const grading = $('markCorrect').parentElement;
+  grading.classList.add('grading434');
+  const questionReader = make('div');
+  questionReader.className = 'studyReader44';
+  $('questionImage').before(questionReader);
+  questionReader.append($('questionImage'));
+  const answerReader = make('div');
+  answerReader.className = 'studyReader44';
+  $('answerImage').before(answerReader);
+  answerReader.append($('answerImage'));
+  const studyDetails = make('details');
+  studyDetails.className = 'studyDetails44';
+  studyDetails.append(make('summary', '学習記録・お気に入り'));
+  const studyStats = $('qAttempts').closest('.statgrid');
+  const detailNodes = [$('elapsedTimeNote'), studyStats, $('historyNote'), $('reasonLabel32'), $('reason26'), $('favoriteToggle')];
+  answerReader.append(studyDetails);
+  studyDetails.append(...detailNodes);
+  answerPanel.querySelector('.divider')?.remove();
+  const gradingLabel = grading.previousElementSibling;
+  if (gradingLabel?.tagName === 'H3') gradingLabel.remove();
+  window.resetReaders44 = () => {
+    questionReader.scrollTop = 0;
+    answerReader.scrollTop = 0;
+    studyDetails.open = false;
+  };
   window.organizeHome434 = () => {
     const reviewCard = $('dueCount26')?.closest('.card');
     if (reviewCard) {
@@ -1066,7 +1155,7 @@ body > header > button { padding: 5px 10px; font-size: 12px; }
   register.insertBefore(capture, registration.nextSibling);
 
   function draft() {
-    return { question: [], answer: [], key: 0, source42: window.lastSource42(), checked: false };
+    return { question: [], answer: [], source42: window.lastSource42(), checked: false };
   }
 
   function photo(blob) { return { original: blob, blob }; }
@@ -1216,9 +1305,10 @@ body > header > button { padding: 5px 10px; font-size: 12px; }
     const undoQuestion = button('問題1枚戻す', () => undoImage('question'));
     const undoAnswer = button('解説1枚戻す', () => undoImage('answer'));
     const undoButtons = make('div');
-    undoButtons.className = 'shutters434';
+    undoButtons.className = 'shutters434 undoShutters44';
     undoButtons.append(undoQuestion, undoAnswer);
     if (target) undoButtons.hidden = true;
+    finish.classList.add('finishCamera44');
     shutters.append(question, answer);
     camera.append(title, stage, status, shutters, undoButtons, finish, button('カメラを閉じる', stop), make('h3', '撮影済み一覧'), list);
     document.body.append(camera);
@@ -1348,10 +1438,11 @@ body > header > button { padding: 5px 10px; font-size: 12px; }
           zoom.setAttribute('aria-label', image.alt + 'を拡大');
           zoom.append(image);
           const details = make('details');
-          details.append(make('summary', (i + 1) + '枚目を修正'),
-            button('切り取り', () => openCrop43(entry.blob, blob => {
-              entry.blob = blob; item.checked = false; render(true);
-            }, kind === 'question' ? 'q' : 'a')),
+          const crop = button('切り取り', () => openCrop43(entry.blob, blob => {
+            entry.blob = blob; item.checked = false; render(true);
+          }, kind === 'question' ? 'q' : 'a'), true);
+          crop.setAttribute('aria-label', image.alt + 'を切り取り');
+          details.append(make('summary', 'その他の修正'),
             button('回転', async () => {
               if (busy) return;
               busy = true;
@@ -1399,15 +1490,13 @@ body > header > button { padding: 5px 10px; font-size: 12px; }
             render(true);
           };
           details.append(label('画像を移動', move));
-          figure.append(zoom, details);
+          figure.append(zoom, crop, details);
           sheet.append(figure);
         }
         block.append(button(caption + 'を追加撮影', () => openCamera(item, kind, null, () => render(true), true), true),
           button(caption + 'をファイルから追加', () => loaded.click()), loaded);
         pair.append(block);
       }
-      const key = select([['0', '選択してください'], ['-1', '番号なし（一問一答・記述）'], ...Array.from({ length: 5 }, (_, i) => [String(i + 1), String(i + 1)])], String(item.key));
-      key.onchange = () => { item.key = Number(key.value); item.checked = false; reflect(); };
       const categories = make('div');
       categories.className = 'filters43';
       const subject = $('batchSubject');
@@ -1437,17 +1526,25 @@ body > header > button { padding: 5px 10px; font-size: 12px; }
         sourcePreview.textContent = window.sourceLabel42(source) || '未設定';
         reflect();
       }
-      review.append(tabs, pair, label('正解番号', key), categories, label('出典を全問に適用', bulk));
-      const sourceValue = window.sourceFields42(review, item.source42, applySource);
-      const sourcePreview = make('p', window.sourceLabel42(item.source42) || '未設定');
-      review.append(make('strong', '登録される出典'), sourcePreview);
-      if (index > 0) review.append(button('前の問題', () => { index--; render(); }));
-      if (index + 1 < drafts.length) review.append(button('次の問題', () => { index++; render(); }));
-      if (drafts.length > 1) review.append(button('この問題を除外', () => {
+      const sourceBox = make('details');
+      sourceBox.className = 'reviewSettings44';
+      const sourcePreview = make('span', window.sourceLabel42(item.source42) || '未設定');
+      const sourceHeading = make('summary', '出典（任意）　');
+      sourceHeading.append(sourcePreview);
+      sourceBox.append(sourceHeading, label('出典を全問に適用', bulk));
+      const sourceValue = window.sourceFields42(sourceBox, item.source42, applySource);
+      review.append(tabs, pair, categories, sourceBox);
+      const other = make('details');
+      other.className = 'reviewSettings44';
+      other.append(make('summary', 'その他の操作'));
+      review.append(other);
+      if (index > 0) other.append(button('前の問題', () => { index--; render(); }));
+      if (index + 1 < drafts.length) other.append(button('次の問題', () => { index++; render(); }));
+      if (drafts.length > 1) other.append(button('この問題を除外', () => {
         if (!confirm('この問題とその画像を今回の登録から除外しますか？')) return;
         drafts.splice(index, 1); index = Math.min(index, drafts.length - 1); render();
       }));
-      review.append(button('この問題を前へ', () => moveQuestion(-1)), button('この問題を後へ', () => moveQuestion(1)));
+      other.append(button('この問題を前へ', () => moveQuestion(-1)), button('この問題を後へ', () => moveQuestion(1)));
       function moveQuestion(delta) {
         const next = index + delta;
         if (next < 0 || next >= drafts.length) return;
@@ -1455,7 +1552,7 @@ body > header > button { padding: 5px 10px; font-size: 12px; }
         index = next;
         render();
       }
-      review.append(button('撮影・追加へ戻る', close));
+      other.append(button('撮影・追加へ戻る', close));
       const check = button('この問題を確認', () => {
         applySource(sourceValue());
         item.checked = true;
@@ -1463,14 +1560,14 @@ body > header > button { padding: 5px 10px; font-size: 12px; }
         render();
       }, true);
       const save = button(drafts.length + '問をまとめて登録', async () => {
-        if (busy || drafts.some(entry => !ready(entry) || !entry.checked || !entry.key)) return;
+        if (busy || drafts.some(entry => !ready(entry) || !entry.checked)) return;
         busy = true;
         review.inert = true;
         const rows = drafts.map(entry => ({
           question: entry.question[0].blob, answer: entry.answer[0].blob,
           questionExtras: entry.question.slice(1).map(image => image.blob),
           answerExtras: entry.answer.slice(1).map(image => image.blob),
-          key: entry.key > 0 ? entry.key : undefined, format: entry.key > 0 ? 'five' : 'qa', source42: entry.source42
+          format: 'five', source42: entry.source42
         }));
         const subjectName = subject.value, topicName = topic.value;
         try { await saveScannedQuestions(rows, subjectName, topicName); }
@@ -1493,10 +1590,9 @@ body > header > button { padding: 5px 10px; font-size: 12px; }
         const confirmed = drafts.filter(entry => entry.checked).length;
         review.querySelector('h2').textContent = `5択問題の登録確認 ${confirmed} / ${drafts.length}問`;
         for (const [i, tab] of Array.from(tabs.children).entries()) tab.textContent = (drafts[i].checked ? '✓ ' : '') + '第' + (i + 1) + '問';
-        check.disabled = !ready(item) || !item.key;
+        check.disabled = !ready(item);
         save.disabled = confirmed !== drafts.length;
         status.textContent = !ready(item) ? '問題と解説を1枚ずつ追加してください。' :
-          !item.key ? '正解番号、または番号なしを選んでください。' :
           save.disabled ? '全問を確認すると登録できます。' : '全問を確認しました。登録できます。';
       }
       reflect();
