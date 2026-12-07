@@ -1,4 +1,4 @@
-const CACHE = 'hero-v44-' + self.registration.scope;
+const CACHE = 'hero-v45-' + self.registration.scope;
 const FILES = [
   "./art/3837baa96c56880d.gif",
   './index.html',
