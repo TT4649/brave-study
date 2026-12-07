@@ -1,9 +1,7 @@
-const CACHE = 'hero-v43-' + self.registration.scope;
+const CACHE = 'hero-v43.4-' + self.registration.scope;
 const FILES = [
   "./art/3837baa96c56880d.gif",
   './index.html',
-  './v43.js',
-  './v43.css',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -27,7 +25,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
-  event.respondWith(fetch(request).catch(async () => {
+  event.respondWith(fetch(request, request.mode === 'navigate' ? { cache: 'no-cache' } : {}).catch(async () => {
     const cache = await caches.open(CACHE);
     const asset = await cache.match(request);
     if (asset) return asset;
