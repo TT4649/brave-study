@@ -1,7 +1,8 @@
-const CACHE = 'hero-v45-' + self.registration.scope;
+const CACHE = 'hero-v49-' + self.registration.scope;
 const FILES = [
   "./art/3837baa96c56880d.gif",
   './index.html',
+  './design48.css',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -14,8 +15,20 @@ const FILES = [
   './art/caebe2b701a2f7b3.webp'
 ];
 
+
+const index = new URL('./index.html', self.registration.scope).href;
+const shell = FILES.map(path => new URL(path, self.registration.scope).href);
+
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(shell.map(url => new Request(url, { cache: 'reload' })));
+    const response = await cache.match(index);
+    if (!(await response.text()).includes('<meta name="hero-release" content="49">')) {
+      throw new Error('App shell does not match release 49');
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
@@ -24,11 +37,14 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
-  event.respondWith(fetch(request, request.mode === 'navigate' ? { cache: 'no-cache' } : {}).catch(async () => {
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  const path = url.origin + url.pathname;
+  const navigation = request.mode === 'navigate' &&
+    (path === self.registration.scope || path === index);
+  if (!navigation && !shell.includes(request.url)) return;
+  event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const asset = await cache.match(request);
-    if (asset) return asset;
-    return request.mode === 'navigate' ? await cache.match('./index.html') : Response.error();
-  }));
+    return await cache.match(navigation ? index : request) || Response.error();
+  })());
 });
