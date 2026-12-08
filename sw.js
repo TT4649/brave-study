@@ -1,8 +1,15 @@
-const CACHE = 'hero-v60-' + self.registration.scope;
+const CACHE = 'hero-v68-' + self.registration.scope;
 const FILES = [
   "./art/3837baa96c56880d.gif",
   './index.html',
-  './design60.css',
+  './design68.css',
+  './viewer64.js',
+  './mock-core67.js',
+  './mock-exam67.js',
+  './memory-core68.js',
+  './memory-trial68.js',
+  './capture-view68.js',
+  './art/memory-trial.webp',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -24,8 +31,8 @@ self.addEventListener('install', event => {
     const cache = await caches.open(CACHE);
     await cache.addAll(shell.map(url => new Request(url, { cache: 'reload' })));
     const response = await cache.match(index);
-    if (!(await response.text()).includes('<meta name="hero-release" content="60">')) {
-      throw new Error('App shell does not match release 60');
+    if (!(await response.text()).includes('<meta name="hero-release" content="68">')) {
+      throw new Error('App shell does not match release 68');
     }
     await self.skipWaiting();
   })());
