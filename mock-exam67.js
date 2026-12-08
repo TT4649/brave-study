@@ -4,7 +4,7 @@
   const core = window.HeroExam67;
   const {$,getDB,getItems,allSubjects,imageValueToBlob,saveFavorite37,refresh:refreshQuestions} = window.heroV30Bridge;
   const {ranks,stateKey,activeKey} = core;
-  const artwork = {}; // Filled with verified official files when available.
+  const {mount,unmount} = window.AnimatedArt70;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const launch = $('mockExam66');
   const owner = crypto.randomUUID();
@@ -19,33 +19,32 @@
   let view, data, config, urls = [];
   let archiveFilter, paperPosition = 0, paperFilter = 'all', paperRequest = 0;
   let attemptId, processing = false, selectedResult, restoreFocus, heartbeatAt = 0, heartbeatPending = false, nextFinishRetry = 0;
-  const observed = new Map();
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const item = observed.get(entry.target);
-      if (item) {
-        item.visible = entry.isIntersecting;
-        updateArtwork(entry.target, item);
-      }
-    }
-  });
+  const dialogEmblems = new Set();
+  const examTypes = {
+    free:'自由設定模擬試験', practice:'練習試験', promotion:'ランク昇格試験', retake:'過去問の再受験'
+  };
 
-  function updateArtwork(image, item) {
-    const next = item.visible && !document.hidden && !reduced.matches ? item.animation : item.still;
-    if (image.getAttribute('src') !== next) image.src = next;
-  }
-
-  function emblem(rank) {
-    const files = artwork[rank];
-    if (!files) return el('span','examRankText67',ranks[rank]);
-    const image = el('img','examEmblem67');
+  function emblem(rank, inDialog = true) {
+    const host = el('span','examEmblem67');
+    const image = el('img');
     image.alt = '';
-    image.src = files.still;
-    const item = {...files,visible:false};
-    observed.set(image,item);
-    observer.observe(image);
-    return image;
+    image.width = image.height = 256;
+    image.decoding = 'async';
+    const fallback = el('span','examRankText67',ranks[rank]);
+    host.append(image,fallback);
+    const code = ranks[rank] === '∞' ? 'infinity' : ranks[rank];
+    mount(host,image,fallback,'./art/ranks/rank-'+code+'.webp');
+    if (inDialog) dialogEmblems.add(host);
+    return host;
   }
+
+  const launchArt = el('img');
+  launchArt.alt = '';
+  launchArt.width = launchArt.height = 512;
+  launchArt.decoding = 'async';
+  const launchFallback = launch.querySelector('span');
+  launch.prepend(launchArt);
+  mount(launch,launchArt,launchFallback,'./art/mock-exam.webp');
 
   function el(tag, cls = '', text) {
     const node = document.createElement(tag);
@@ -63,12 +62,20 @@
 
   function updateHome() {
     const rank = data.state.rank;
+    const attempt = data.active;
+    window.paintResume70('exam', attempt && {
+      label: [examTypes[attempt.mode], attempt.target == null ? null : ranks[attempt.target]+'ランク'].filter(Boolean).join(' ／ '),
+      answered: attempt.questions.filter(question=>question.answer !== null).length,
+      total: attempt.questions.length,
+      extra: '残り '+timeLabel(remaining(attempt)),
+      action: button => open(button, attempt.closedAt == null ? 'resume' : 'self')
+    });
     if (badge.dataset.rank === String(rank)) return;
     const old = badge.firstElementChild;
-    if (old) { observer.unobserve(old); observed.delete(old); }
+    if (old) unmount(old);
     badge.dataset.rank = rank;
     badge.setAttribute('aria-label','模擬試験ランク ' + ranks[rank]);
-    badge.replaceChildren(emblem(rank));
+    badge.replaceChildren(emblem(rank,false));
   }
 
   function database(write, run, usePapers = false) {
@@ -191,11 +198,8 @@
   }
 
   function cleanup() {
-    for (const [image] of observed) {
-      if (image === badge.firstElementChild) continue;
-      observer.unobserve(image);
-      observed.delete(image);
-    }
+    dialogEmblems.forEach(unmount);
+    dialogEmblems.clear();
     for (const url of urls) URL.revokeObjectURL(url);
     urls = [];
     clearInterval(timer);
@@ -312,7 +316,7 @@
     if (!current) { display('hub'); return; }
     attemptId = current.id;
     if (current.closedAt != null) { display('self'); return; }
-    const type = {free:'自由設定模擬試験',practice:'練習試験',promotion:'ランク昇格試験',retake:'過去問の再受験'}[current.mode];
+    const type = examTypes[current.mode];
     const answered = current.questions.filter(q=>q.answer !== null).length;
     main.append(heading(type),el('p','',current.target == null ? '挑戦中のランク：対象外' : '挑戦中のランク：'+ranks[current.target]),
       el('p','',`解答済み ${answered} / ${current.questions.length}問`),
@@ -1101,13 +1105,9 @@
   });
   badge.addEventListener('click',() => open(badge,'details'));
   document.addEventListener('visibilitychange',() => {
-    for (const [image,item] of observed) updateArtwork(image,item);
     main?.querySelector('.examEffect67')?.toggleAttribute('data-paused',document.hidden);
     if (document.hidden) pause(true).catch(console.error);
     else if (view) updateClock();
   });
   window.addEventListener('pagehide',() => pause(true).catch(console.error));
-  reduced.addEventListener('change',() => {
-    for (const [image,item] of observed) updateArtwork(image,item);
-  });
 })();

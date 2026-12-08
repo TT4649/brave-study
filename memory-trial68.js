@@ -35,22 +35,20 @@
 
   const study = section('memoryStudy68');
   study.setAttribute('aria-label','記憶の試練');
-  const banner = el('div','memoryBanner68');
+  const banner = button('',()=>open(banner),'memoryBanner68');
+  banner.id = 'memoryLaunch69';
+  banner.setAttribute('aria-label','記憶の試練');
+  const fallback = el('strong','memoryArtFallback69','記憶の試練');
+  fallback.hidden = true;
   const artwork = el('img');
-  artwork.src = './art/memory-trial.webp';
-  artwork.alt = '記憶の試練';
-  artwork.width = 882;
-  artwork.height = 438;
+  artwork.alt = '';
+  artwork.width = 640;
+  artwork.height = 320;
   artwork.decoding = 'async';
-  artwork.loading = 'lazy';
-  const glow = el('span','memoryGlow68');
-  const ring = el('span','memoryRing68');
-  const dust = el('span','memoryDust68');
-  for (const layer of [glow,ring,dust]) layer.setAttribute('aria-hidden','true');
-  banner.append(artwork,glow,ring,dust);
+  banner.append(artwork,fallback);
+  window.AnimatedArt70.mount(banner,artwork,fallback,'./art/memory-trial.webp');
   const studyCounts = el('div','memoryCounts68');
-  const start = button('記憶の試練に挑戦する',()=>open(start),'btn memoryAction68');
-  study.append(banner,studyCounts,el('p','memoryMax68','EXP・減点　最大3倍'),start);
+  study.append(banner,studyCounts,el('p','memoryMax68','EXP・減点　最大3倍'));
   $('studyActions66').after(study);
 
   const home = section('memoryHome68','記憶の試練');
@@ -390,14 +388,9 @@
       if (shownQuestion) question(getItems().find(item=>item.id===shownQuestion.id) ?? shownQuestion,showingTrial);
     } catch (error) { console.warn(error); }
   };
-  let visible = false;
-  function updateMotion() { banner.toggleAttribute('data-playing',visible && !document.hidden && !reduced.matches); }
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;updateMotion();}).observe(banner);
   document.addEventListener('visibilitychange',()=>{
-    updateMotion();
     if (!document.hidden) {render();scheduleRender();}
   });
-  reduced.addEventListener('change',updateMotion);
 
   window.MemoryTrial68 = {load,render,question,result,feedback,notify};
 })();

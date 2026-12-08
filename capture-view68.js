@@ -161,6 +161,57 @@
     };
   }
 
+  function pairedPreview() {
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'cropPaired70';
+    const title = document.createElement('strong');
+    const image = document.createElement('span');
+    const zoom = document.createElement('span');
+    zoom.textContent = '🔍';
+    zoom.setAttribute('aria-hidden','true');
+    control.append(title,image,zoom);
+    let current, index;
+
+    control.onclick = () => {
+      if (!current) return;
+      const dialog = document.createElement('dialog');
+      dialog.className = 'cropReference68';
+      dialog.setAttribute('aria-label',title.textContent);
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = '閉じる';
+      close.onclick = () => dialog.close();
+      const picture = current(1600);
+      dialog.append(picture,close);
+      dialog.addEventListener('close',()=>{
+        dispose(picture);
+        dialog.remove();
+        control.focus({preventScroll:true});
+      },{once:true});
+      document.body.append(dialog);
+      dialog.showModal();
+    };
+
+    function dispose(picture) {
+      if (picture?.tagName === 'IMG') URL.revokeObjectURL(picture.src);
+    }
+
+    function render(number, makePicture) {
+      if (number === index && Boolean(makePicture) === Boolean(current)) return;
+      index = number;
+      current = makePicture;
+      dispose(image.firstElementChild);
+      image.replaceChildren(...(makePicture ? [makePicture(250)] : []));
+      title.textContent = makePicture ? '第'+(index+1)+'問の問題画像' : 'すべての答えを切り取り済み';
+      control.disabled = !makePicture;
+      control.setAttribute('aria-label',makePicture ? title.textContent+'を拡大' : title.textContent);
+      zoom.hidden = !makePicture;
+    }
+
+    return {control,render};
+  }
+
   function pickPhoto(callback, camera, cancelled) {
     const input = document.createElement('input');
     input.type = 'file';
@@ -183,5 +234,5 @@
     }
   }
 
-  window.CaptureView68 = {cropViewport,fullView,pickPhoto,shutterEffect};
+  window.CaptureView68 = {cropViewport,fullView,pairedPreview,pickPhoto,shutterEffect};
 })();
