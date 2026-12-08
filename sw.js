@@ -1,4 +1,4 @@
-const CACHE = 'hero-v49-' + self.registration.scope;
+const CACHE = 'hero-v53-' + self.registration.scope;
 const FILES = [
   "./art/3837baa96c56880d.gif",
   './index.html',
@@ -24,8 +24,8 @@ self.addEventListener('install', event => {
     const cache = await caches.open(CACHE);
     await cache.addAll(shell.map(url => new Request(url, { cache: 'reload' })));
     const response = await cache.match(index);
-    if (!(await response.text()).includes('<meta name="hero-release" content="49">')) {
-      throw new Error('App shell does not match release 49');
+    if (!(await response.text()).includes('<meta name="hero-release" content="53">')) {
+      throw new Error('App shell does not match release 53');
     }
     await self.skipWaiting();
   })());
